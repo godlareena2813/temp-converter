@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f4f8;
+        }
+
+        .container {
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            background-color: #ffffff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 10px 0;
+            width: 200px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            cursor: pointer;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Temperature Converter</h1>
+
+        <!-- Input field -->
+        <input type="text" id="temperature" placeholder="Enter temperature">
+
+        <!-- Dropdown for unit selection -->
+        <select id="unit">
+            <option value="celsius">Celsius</option>
+            <option value="fahrenheit">Fahrenheit</option>
+            <option value="kelvin">Kelvin</option>
+        </select>
+
+        <!-- Convert button -->
+        <button onclick="convertTemperature()">Convert</button>
+
+        <!-- Result display -->
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function convertTemperature() {
+            const tempInput = document.getElementById("temperature").value;
+            const unit = document.getElementById("unit").value;
+            const resultDiv = document.getElementById("result");
+
+            // Validate input
+            if (isNaN(tempInput) || tempInput === "") {
+                resultDiv.textContent = "Please enter a valid number!";
+                return;
+            }
+
+            let temp = parseFloat(tempInput);
+            let celsius, fahrenheit, kelvin;
+
+            if (unit === "celsius") {
+                celsius = temp;
+                fahrenheit = (temp * 9/5) + 32;
+                kelvin = temp + 273.15;
+            } else if (unit === "fahrenheit") {
+                celsius = (temp - 32) * 5/9;
+                fahrenheit = temp;
+                kelvin = celsius + 273.15;
+            } else if (unit === "kelvin") {
+                celsius = temp - 273.15;
+                fahrenheit = (celsius * 9/5) + 32;
+                kelvin = temp;
+            }
+
+            resultDiv.textContent = `Celsius: ${celsius.toFixed(2)} °C | Fahrenheit: ${fahrenheit.toFixed(2)} °F | Kelvin: ${kelvin.toFixed(2)} K`;
+        }
+    </script>
+</body>
+</html>
